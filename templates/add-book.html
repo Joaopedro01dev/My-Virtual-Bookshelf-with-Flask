@@ -1,0 +1,68 @@
+{% extends "layout.html" %}
+    {% block title %}Add Book - Letrus{% endblock %}
+        {% block content %}
+            <div class="add-book-container">
+                <h2>New Review</h2>
+
+                <form action="{{ url_for('add_review') }}" method="POST">
+                    <div class="form-container">
+                        <div class="form-group">
+                            <label for="book-name">Title Book</label>
+                            <input type="text" id="book-name" name="title" placeholder="Enter the book title" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="author-name">Author Name</label>
+                            <input type="text" id="author-name" placeholder="Enter the author name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="poster-url">Poster URL</label>
+                            <input type="text" id="poster-url" name="image" placeholder="Paste image URL (JPG or PNG)" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="rating-select">Stars</label>
+                                <select id="rating-select" name="stars" required>
+                                    <option value="">Choose a Rating</option>
+                                    <option value="1">★☆☆☆☆ - 1 Star</option>
+                                    <option value="2">★★☆☆☆ - 2 Stars</option>
+                                    <option value="3">★★★☆☆ - 3 Stars</option>
+                                    <option value="4">★★★★☆ - 4 Stars</option>
+                                    <option value="5">★★★★★ - 5 Stars</option>
+                                </select>
+                            </div>
+
+                        <div class="form-group">
+                                <label for="gender-select">Gender</label>
+                                <select id="gender-select" name="gender" required>
+                                    <option value="">Chosse a Gender</option>
+                                    <option value="Autoajuda">Autoajuda</option>
+                                    <option value="Biografia">Biografia</option>
+                                    <option value="Infantojuvenil">Infantojuvenil</option>
+                                    <option value="Filosofia">Filosofia</option>
+                                    <option value="Fábula">Fábula</option>
+                                    <option value="Ficção">Ficção</option>
+                                    <option value="Distopia">Distopia</option>
+                                    <option value="Estratégia">Estratégia</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="reading-date">Reading Date</label>
+                                <input type="date" id="reading-date" name="read_in" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="book-review">My Review</label>
+                            <textarea id="book-review" name="review" rows="5" placeholder="Write your thoughts here..."></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-button">Add</button>
+
+                    </div>
+                </div>
+            </form>
+        {% endblock %}

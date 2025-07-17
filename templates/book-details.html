@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ book.title }} - Letrus{% endblock %}
+
+        {% block content %}
+            <div class="book-info-container">
+                <div class="book-cover">
+                    <img src="{{ book.image }}" width="380px" height="570px" alt="book-cover of {{ book.title }}">
+                </div>
+
+                <div class="book-details-info">
+                    <h1 class="book-title">{{ book.title }}</h1>
+
+                    <div class="book-section-gender">
+                        <p><strong>Gender:</strong> <span class="{{ book.gender }}">{{ book.gender }}</span></p>
+                    </div>
+
+                    <div class="book-section">
+                        <p><strong>Read in:</strong> {{ book.read_in }}</p>
+                    </div>
+
+                    <div class="book-section rating-details">
+                        <p><strong>Rating:</strong></p>
+                        <div class="rating-info">
+                            {% for i in range(5) %}
+                                {% if i + 1 <= (book.stars|int) %}
+                                    <span>★</span>
+                                {% else %}
+                                    <span class="star-empty">★</span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="book-section">
+                        <p class="review-title"><strong>Review:</strong></p>
+                        <p>{{ book.review }}</p>
+                    </div>
+                </div>
+            </div>
+        {% endblock %}
+      
