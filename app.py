@@ -51,8 +51,6 @@ def add_review():
 
     next_id = max((int(book["id"]) for book in load_books()), default=0) + 1
 
-    # Without a line break at the end of the file, the new row would be
-    # joined to the last one.
     needs_line_break = not BOOKS_FILE.read_bytes().endswith(b"\n")
 
     with open(BOOKS_FILE, mode="a", encoding="utf-8", newline="") as csv_file:
