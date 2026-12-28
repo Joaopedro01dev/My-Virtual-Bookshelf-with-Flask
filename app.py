@@ -1,75 +1,77 @@
-from flask import Flask, render_template, request, redirect, url_for
 import csv
-from datetime import datetime
+from datetime import date
+from pathlib import Path
+
+from flask import Flask, redirect, render_template, request, url_for
 
 app = Flask(__name__)
 
-@app.route("/")
+BOOKS_FILE = Path(__file__).parent / "books.csv"
+
+
+def load_books():
+    with open(BOOKS_FILE, mode="r", encoding="utf-8", newline="") as csv_file:
+        return list(csv.DictReader(csv_file))
+
+
+@app.get("/")
 def index():
-    books = []
+    return render_template("index.html", books=load_books())
 
-    with open("books.csv", mode='r', encoding='utf-8') as csv_file:
-        csv_reader = csv.DictReader(csv_file)
-
-        for row in csv_reader:
-            books.append(row)
-    return render_template("index.html", books=books)
 
 @app.get("/book/<int:book_id>")
 def book_details(book_id):
-    found_book = None
+    for book in load_books():
+        if int(book["id"]) == book_id:
+            return render_template("book-details.html", book=book)
 
-    with open("books.csv", mode='r', encoding='utf-8') as csv_file:
-        csv_reader = csv.DictReader(csv_file)
+    return "Book not found!", 404
 
-        for book in csv_reader:
-            if int(book['id']) == book_id:
-                found_book = book
-                break
-            
-    if found_book:
-        return render_template("book-details.html", book=found_book)
-    else:
-        return "Book not Found!", 404
-    
+
 @app.get("/add")
 def show_add_form():
     return render_template("add-book.html")
 
+
 @app.post("/add")
 def add_review():
-    with open("books.csv", mode='r', encoding='utf-8') as csv_file:
-        reader = list(csv.reader(csv_file))
-        last_id = 0
+    form = request.form
+    required_fields = ("title", "author", "image", "genre")
 
-        if len(reader) > 1:
-            last_row = reader[-1]
-        
-            if last_row:
-                last_id = int(last_row[0])
+    if not all(form.get(field, "").strip() for field in required_fields):
+        return "Please fill in all required fields.", 400
 
-        next_id = last_id + 1
+    if form.get("stars") not in ("1", "2", "3", "4", "5"):
+        return "The rating must be between 1 and 5 stars.", 400
 
-    data_errada = request.form.get("read_in")
-    data_object = datetime.strptime(data_errada, "%Y-%m-%d")
-    formatted_date = data_object.strftime("%m/%d/%Y")
+    try:
+        read_on = date.fromisoformat(form.get("read_on", ""))
+    except ValueError:
+        return "Please enter a valid reading date.", 400
 
-    new_book_data = [
-        next_id,
-        request.form.get("title"),
-        request.form.get("image"),
-        request.form.get("gender"),
-        formatted_date,
-        request.form.get("stars"),
-        request.form.get("review"),
-    ]
+    next_id = max((int(book["id"]) for book in load_books()), default=0) + 1
 
-    with open("books.csv", mode='a', encoding='utf-8', newline="") as csv_file:
-        writer = csv.writer(csv_file)
-        writer.writerow(new_book_data)
+    # Without a line break at the end of the file, the new row would be
+    # joined to the last one.
+    needs_line_break = not BOOKS_FILE.read_bytes().endswith(b"\n")
 
-    return redirect(url_for('index'))
+    with open(BOOKS_FILE, mode="a", encoding="utf-8", newline="") as csv_file:
+        if needs_line_break:
+            csv_file.write("\n")
 
-        
+        csv.writer(csv_file).writerow([
+            next_id,
+            form["title"].strip(),
+            form["author"].strip(),
+            form["image"].strip(),
+            form["genre"],
+            read_on.isoformat(),
+            form["stars"],
+            form.get("review", "").strip(),
+        ])
+
+    return redirect(url_for("index"))
+
+
 if __name__ == "__main__":
     app.run(debug=True)

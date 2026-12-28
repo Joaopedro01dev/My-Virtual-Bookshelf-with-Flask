@@ -11,12 +11,16 @@
                 <div class="book-details-info">
                     <h1 class="book-title">{{ book.title }}</h1>
 
-                    <div class="book-section-gender">
-                        <p><strong>Gender:</strong> <span class="{{ book.gender }}">{{ book.gender }}</span></p>
+                    <div class="book-section">
+                        <p><strong>Author:</strong> {{ book.author }}</p>
+                    </div>
+
+                    <div class="book-section-genre">
+                        <p><strong>Genre:</strong> <span class="{{ book.genre }}">{{ book.genre }}</span></p>
                     </div>
 
                     <div class="book-section">
-                        <p><strong>Read in:</strong> {{ book.read_in }}</p>
+                        <p><strong>Read on:</strong> {{ book.read_on }}</p>
                     </div>
 
                     <div class="book-section rating-details">

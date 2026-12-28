@@ -52,6 +52,13 @@ footer{
 }
 
 .add-button{
+    display: inline-block;
+    background-color: #efefef;
+    color: black;
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    text-decoration: none;
     padding: 12px;
     border-radius: 12px;
     margin: 60px;
@@ -238,60 +245,60 @@ footer{
     margin-bottom: 5px;
 }
 
-.book-section-gender{
+.book-section-genre{
     margin-bottom: 30px;
 }
 
-.book-section-gender .Autoajuda{
+.book-section-genre .Autoajuda{
     background-color: rgb(255, 192, 203);
     padding: 5px 18px;
     border-radius: 10px;
     border: 1px solid white;
 }
 
-.book-section-gender .Biografia{
+.book-section-genre .Biografia{
     background-color: rgb(216, 250, 174);
     padding: 5px 18px;
     border-radius: 10px;
     border: 1px solid white;
 }
 
-.book-section-gender .Infantojuvenil{
+.book-section-genre .Infantojuvenil{
     background-color: rgb(174, 212, 250);
     padding: 5px 18px;
     border-radius: 20px;
     border: 1px solid white;
 }
 
-.book-section-gender .Filosofia{
+.book-section-genre .Filosofia{
     background-color: rgb(250, 239, 174);
     padding: 5px 18px;
     border-radius: 10px;
     border: 1px solid white;
 }
 
-.book-section-gender .Fábula{
+.book-section-genre .Fábula{
     background-color: rgb(172, 244, 249);
     padding: 5px 18px;
     border-radius: 10px;
     border: 1px solid rgb(255, 255, 255);
 }
 
-.book-section-gender .Ficção{
+.book-section-genre .Ficção{
     background-color: rgb(194, 172, 249);
     padding: 5px 18px;
     border-radius: 10px;
     border: 1px solid rgb(255, 255, 255);
 }
 
-.book-section-gender .Distopia{
+.book-section-genre .Distopia{
     background-color: rgb(249, 219, 172);
     padding: 5px 18px;
     border-radius: 10px;
     border: 1px solid rgb(255, 255, 255);
 }
 
-.book-section-gender .Estratégia{
+.book-section-genre .Estratégia{
     background-color: rgb(106, 113, 248);
     padding: 5px 18px;
     border-radius: 10px;
@@ -381,7 +388,7 @@ footer{
         text-align: center;
     }
 
-    .book-section-gender p{
+    .book-section-genre p{
         font-size: 16px;
     }
 
